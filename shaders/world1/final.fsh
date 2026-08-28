@@ -7,9 +7,11 @@ varying vec4 color;
 varying vec2 coord0;
 varying vec3 normal;
 
+#define RND_PRECISION 64.0
+
 float rnd(float n)
 {
-    return trunc(n * 64.0) / 64.0;
+    return trunc(n * RND_PRECISION) / RND_PRECISION;
 }
 
 vec2 rndv2(vec2 v)
