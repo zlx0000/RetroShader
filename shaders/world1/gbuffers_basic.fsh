@@ -21,11 +21,7 @@ varying vec4 color;
 
 float rnd(float n)
 {
-    int i = floatBitsToInt(n);
-    int exponent = ((i >> 23) & 0xFF) - 127;
-    int maskBits = max(0, 23 - 10 - exponent);
-    int mask = -1 << maskBits;
-    return intBitsToFloat(i & mask);
+    return trunc(n * 64.0) / 64.0;
 }
 
 vec2 rndv2(vec2 v)
